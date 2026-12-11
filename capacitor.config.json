@@ -1,0 +1,9 @@
+{
+  "appId": "space.clinic.app",
+  "appName": "Clinic Space",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#f7faf9",
+    "allowMixedContent": false
+  }
+}

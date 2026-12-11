@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Clinic Space</string>
+    <string name="title_activity_main">Clinic Space</string>
+    <string name="package_name">space.clinic.app</string>
+    <string name="custom_url_scheme">space.clinic.app</string>
+</resources>

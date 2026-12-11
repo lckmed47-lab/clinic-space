@@ -11,6 +11,10 @@
     "seed": "echo built-in cases live in src/data/cases.js"
   },
   "dependencies": {
+    "@capacitor-community/text-to-speech": "^8.0.2",
+    "@capacitor/android": "^8.7.0",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.7.0",
     "@fontsource/marcellus": "^5.3.1",
     "@fontsource/reem-kufi": "^5.3.1",
     "@fontsource/tajawal": "^5.3.1",
@@ -21,6 +25,7 @@
     "react-router-dom": "^6.30.6"
   },
   "devDependencies": {
+    "@capacitor/cli": "^8.7.0",
     "@vitejs/plugin-react": "^4.7.0",
     "jsdom": "^25.0.1",
     "vite": "^5.4.21",
