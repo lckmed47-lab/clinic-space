@@ -121,6 +121,7 @@ export function InterviewSession() {
   const [cc, setCc] = useState(true)
   const [goalsOpen, setGoalsOpen] = useState(false)
   const run = useRef(0)
+  const saving = useRef(false)
   const turn = sc?.turns[st.turn]
   const order = useMemo(() => (turn ? shuffle(turn.options, st.turn * 7 + (id?.length || 3)) : []), [turn, st.turn, id])
   const tries = st.picks[st.turn] || []
@@ -146,6 +147,8 @@ export function InterviewSession() {
   async function next() {
     run.current++; stop()
     if (st.turn + 1 < sc.turns.length) { setSt((s) => ({ ...s, turn: s.turn + 1 })); return }
+    if (saving.current) return
+    saving.current = true
     const r = scoreInterview(sc, st.picks)
     await saveSession({
       kind: 'interview', caseId: sc.id, title: `مقابلة: ${sc.patient.name} (${sc.focus})`, score: r.quality,
@@ -158,6 +161,8 @@ export function InterviewSession() {
     run.current++; stop()
     const answered = st.picks.filter((p) => p && p.length).length
     if (answered === 0) { nav('/interview', { replace: true }); return }
+    if (saving.current) return
+    saving.current = true
     const r = scoreInterview({ ...sc, turns: sc.turns.slice(0, answered) }, st.picks)
     await saveSession({ kind: 'interview', caseId: sc.id, title: `مقابلة (غير مكتملة): ${sc.patient.name}`, score: r.quality, answers: { picks: st.picks }, feedback: {}, durationS: 0 })
     nav(`/interview/${id}/report`, { replace: true })

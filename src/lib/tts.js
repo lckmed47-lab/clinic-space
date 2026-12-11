@@ -54,11 +54,12 @@ export function speak(text, { gender = 'f', rate = 0.95, muted = false } = {}) {
     u.lang = v.lang
     u.rate = rate
     u.pitch = gender === 'f' ? 1.1 : 0.85
-    const done = () => { clearTimeout(timer); res() }
+    let t = null
+    const done = () => { clearTimeout(t); res() }
     u.onend = done
     u.onerror = done
-    // safety net: some engines never fire onend
-    timer = setTimeout(done, estimateMs(text) * 2 + 2000)
+    // safety net: some engines never fire onend (timer is per utterance; stop() clears the latest)
+    t = timer = setTimeout(done, estimateMs(text) * 2 + 2000)
     speechSynthesis.speak(u)
   })
 }

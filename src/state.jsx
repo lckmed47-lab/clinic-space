@@ -13,14 +13,18 @@ export const LEVELS = [
   { id: 'psychologist', label: 'أخصائي نفسي', en: 'Psychologist' },
 ]
 
+// Landing page live demo: ?embed=1 opens with a guest profile that is never saved.
+const EMBED = typeof location !== 'undefined' && new URLSearchParams(location.search).has('embed')
+const GUEST = { name: 'زائر', email: '', level: 'master', guest: true }
+
 export function AppProvider({ children }) {
-  const [profile, setProfile] = useState(() => read('cs:profile', null))
+  const [profile, setProfile] = useState(() => (EMBED ? GUEST : read('cs:profile', null)))
   const [sessions, setSessions] = useState(() => read('cs:sessions', []))
   const [userId, setUserId] = useState(null)
   const [toast, setToast] = useState(null)
 
-  useEffect(() => { write('cs:profile', profile) }, [profile])
-  useEffect(() => { write('cs:sessions', sessions) }, [sessions])
+  useEffect(() => { if (!EMBED) write('cs:profile', profile) }, [profile])
+  useEffect(() => { if (!EMBED) write('cs:sessions', sessions) }, [sessions])
 
   useEffect(() => {
     let live = true
@@ -63,7 +67,7 @@ export function AppProvider({ children }) {
   // s = { kind, caseId, title, score, answers, feedback, durationS }
   const saveSession = useCallback(async (s) => {
     const row = { ...s, id: crypto.randomUUID(), at: new Date().toISOString(), synced: false }
-    if (userId) {
+    if (userId && !EMBED) {
       const { error } = await supabase.from('sessions').insert({
         user_id: userId, case_id: s.caseId, kind: s.kind, score: s.score,
         answers: s.answers || {}, feedback: s.feedback || {}, duration_s: s.durationS || 0, completed_at: row.at,

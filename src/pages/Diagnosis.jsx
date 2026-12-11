@@ -58,7 +58,7 @@ export function DiagVideo() {
   const [cc, setCc] = useState(true)
   const run = useRef(0)
   const total = useMemo(() => (c ? c.script.reduce((s, t) => s + estimateMs(t), 0) : 0), [c])
-  useEffect(() => () => stop(), [])
+  useEffect(() => () => { run.current++; stop() }, [])
   if (!c) return <Navigate to="/diagnosis" replace />
 
   async function play(from = line < 0 || line >= c.script.length - 1 ? 0 : line) {
@@ -188,8 +188,11 @@ export function DiagPlan() {
   const { saveSession } = useApp()
   const [d, setD] = useDx(c?.id)
   const [busy, setBusy] = useState(false)
+  const saving = useRef(false)
   if (!c) return <Navigate to="/diagnosis" replace />
   async function finish() {
+    if (saving.current) return
+    saving.current = true
     setBusy(true)
     const r = scoreDiagnosis(c, { ...d, scale: d.scaleFirst ?? d.scale })
     await saveSession({

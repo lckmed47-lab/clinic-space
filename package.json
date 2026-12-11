@@ -8,7 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "seed": "echo built-in cases live in src/data/cases.js"
+    "build:site": "vite build && node scripts/build-site.mjs"
   },
   "dependencies": {
     "@capacitor-community/text-to-speech": "^8.0.2",

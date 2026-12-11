@@ -9,6 +9,7 @@ import Home from './pages/Home.jsx'
 import { DiagCategories, DiagVideo, DiagScale, DiagPlan, DiagReport } from './pages/Diagnosis.jsx'
 import { InterviewIntro, InterviewSetup, InterviewStages, InterviewSession, InterviewReport } from './pages/Interview.jsx'
 import { Library, Book } from './pages/Library.jsx'
+import Admin from './pages/Admin.jsx'
 
 function Guard({ children, needLevel = true }) {
   const { profile } = useApp()
@@ -85,6 +86,7 @@ export default function App() {
                 <Route path="/interview/:id/report" element={<Guard><InterviewReport /></Guard>} />
                 <Route path="/library" element={<Guard><Library /></Guard>} />
                 <Route path="/library/:id" element={<Guard><Book /></Guard>} />
+                <Route path="/admin" element={<Admin />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
             </Animated>
