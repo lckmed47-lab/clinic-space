@@ -14,6 +14,6 @@ jobs:
         run: |
           code=$(curl -s -o /dev/null -w "%{http_code}" \
             "https://qbhqtkxpqjdqctmqnmza.supabase.co/rest/v1/cases?select=id&limit=1" \
-            -H "apikey: sb_publishable_R40GPTxIXrz4D_WFnuVGdQ_OJRi5Eq1")
+            -H "apikey: sb_publishable_R40GPTxIXrz4D_WFnuVGdQ_OJRi5Eq1" -H "Accept-Profile: clinic_space")
           echo "HTTP $code"
           test "$code" = "200"

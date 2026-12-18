@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import { supabase } from './lib/supabase.js'
+import { supabase, APP_ID } from './lib/supabase.js'
 
 // Profile and training history live in localStorage (works offline, always),
 // and are mirrored to Supabase when an (anonymous) account could be opened.
@@ -49,7 +49,7 @@ export function AppProvider({ children }) {
     setProfile(p)
     let uid = userId
     if (!uid) {
-      const { data, error } = await supabase.auth.signInAnonymously({ options: { data: { full_name: p.name } } })
+      const { data, error } = await supabase.auth.signInAnonymously({ options: { data: { full_name: p.name, app: APP_ID } } })
       if (error) console.warn('anonymous sign-in unavailable, local mode:', error.message)
       uid = data?.user?.id ?? null
       setUserId(uid)

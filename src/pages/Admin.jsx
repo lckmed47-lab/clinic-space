@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { LayoutDashboard, Users, ClipboardList, BookOpen, LogOut, RefreshCw, ShieldCheck, Shield } from 'lucide-react'
-import { supabase } from '../lib/supabase.js'
+import { supabase, APP_ID } from '../lib/supabase.js'
 import { DIAG_CASES, DIAG_CATEGORIES } from '../data/diagnosis.js'
 import { SCENARIOS, AGE_GROUPS } from '../data/interview.js'
 import { LEVELS } from '../state.jsx'
@@ -60,8 +60,11 @@ function AdminLogin({ onDone }) {
   async function submit(e) {
     e.preventDefault()
     setBusy(true); setMsg(null)
-    const fn = mode === 'in' ? supabase.auth.signInWithPassword : supabase.auth.signUp
-    const { data, error } = await fn.call(supabase.auth, { email: email.trim(), password })
+    const creds = { email: email.trim(), password }
+    // كل حساب جديد يوسم بتطبيقه (app_metadata.app) ليبقى معزولاً عن باقي تطبيقات المشروع
+    const { data, error } = mode === 'in'
+      ? await supabase.auth.signInWithPassword(creds)
+      : await supabase.auth.signUp({ ...creds, options: { data: { app: APP_ID } } })
     setBusy(false)
     if (error) { setMsg({ tone: 'bad', text: error.message === 'Invalid login credentials' ? 'البريد أو كلمة المرور غير صحيحة.' : error.message }); return }
     if (mode === 'up' && !data.session) { setMsg({ tone: 'good', text: 'تم إنشاء الحساب. افتح بريدك وأكّد الحساب ثم سجّل الدخول.' }); setMode('in'); return }
